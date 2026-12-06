@@ -4,6 +4,7 @@
 Los datos que cambian (correo, responsable, fecha) están arriba: se cambian aquí y se vuelve a generar.
 Uso: python3 build.py
 """
+import hashlib
 import pathlib
 import re
 import shutil
@@ -39,7 +40,7 @@ PLANTILLA = """<!DOCTYPE html>
 <meta name="theme-color" content="#E4DAC6">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v={version}">
 </head>
 <body>
 <header class="cabecera">
@@ -105,6 +106,8 @@ def generar() -> None:
             menu=menu(rel.as_posix(), prefijo),
             cuerpo=cuerpo,
             correo=CORREO,
+            # Cambia con cada versión del estilo: el navegador no se queda con uno viejo guardado.
+            version=hashlib.sha1((RAIZ / 'estilo.css').read_bytes()).hexdigest()[:8],
         )
         if prefijo:
             html = re.sub(r'(href|src)="(?!https?:|mailto:|#|\.\./)([^"]+)"', lambda m: f'{m[1]}="{prefijo}{m[2]}"', html)
