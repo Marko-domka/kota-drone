@@ -4,6 +4,7 @@
 Los datos que cambian (correo, responsable, fecha) están arriba: se cambian aquí y se vuelve a generar.
 Uso: python3 build.py
 """
+import hashlib
 import pathlib
 import re
 import shutil
@@ -110,6 +111,11 @@ def generar() -> None:
             # El estilo va dentro de cada página: así nunca se queda una copia vieja guardada aparte.
             estilo=(RAIZ / 'estilo.css').read_text(encoding='utf-8'),
         )
+        # Cada imagen lleva su huella: si cambia, el navegador no enseña la copia vieja.
+        def huella(m):
+            f = RAIZ / m[1]
+            return f'src="{m[1]}?v={hashlib.sha1(f.read_bytes()).hexdigest()[:8]}"' if f.exists() else m[0]
+        html = re.sub(r'src="(img/[^"?]+)"', huella, html)
         if prefijo:
             html = re.sub(r'(href|src)="(?!https?:|mailto:|#|\.\./)([^"]+)"', lambda m: f'{m[1]}="{prefijo}{m[2]}"', html)
         destino = SALIDA / rel

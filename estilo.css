@@ -134,7 +134,11 @@ footer.pie p { margin: 0; max-width: 560px; }
 .fila p { color: var(--suave); }
 .fila .semaforo { grid-template-columns: repeat(3, auto); justify-content: start; margin-top: 16px; }
 .fila .luz { padding: 10px 14px; }
+.fila.ancha { grid-template-columns: 440px 1fr; }
+.pareja { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pareja img { width: 100%; border-radius: 26px; border: 7px solid #1F2421; background: #1F2421; box-shadow: 0 16px 40px rgba(31, 36, 33, 0.2); }
 @media (max-width: 820px) {
+  .fila.ancha { grid-template-columns: 1fr; }
   .comparar, .fila, .fila.invertida { grid-template-columns: 1fr; }
   .fila.invertida > img { order: 0; }
   .fila { gap: 24px; }
