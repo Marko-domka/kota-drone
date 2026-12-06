@@ -1,4 +1,4 @@
-/* Kota Drone · web. Colores de design/tokens.json (arena + carbón; oscuro grafito). */
+/* Kota Drone · web. Colores de design/tokens.json (arena + carbón). Siempre en claro (Marko, 2026-12-06). */
 :root {
   --fondo: #E4DAC6;
   --tarjeta: #F1EBDF;
@@ -13,9 +13,8 @@
   --aviso-fondo: #FFF3CC;
   --aviso-texto: #5C4300;
   --peligro: #C62828;
-  color-scheme: light dark;
+  color-scheme: light;
 }
-header.cabecera img.logo-oscuro { display: none; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -120,25 +119,6 @@ footer.pie p { margin: 0; max-width: 560px; }
   .boton { width: 100%; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fondo: #232527;
-    --tarjeta: #2E3133;
-    --borde: #46494C;
-    --texto: #F2F1EE;
-    --suave: #B4B6B8;
-    --principal: #E9E1D0;
-    --sobre-principal: #1F2421;
-    --arena: #373A3D;
-    --ok: #4ADE80;
-    --aviso: #FACC15;
-    --aviso-fondo: #3A300A;
-    --aviso-texto: #FDE68A;
-    --peligro: #F87171;
-  }
-  header.cabecera img.logo-claro { display: none; }
-  header.cabecera img.logo-oscuro { display: block; }
-}
 
 /* Portada: comparación y filas con captura */
 .comparar { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }

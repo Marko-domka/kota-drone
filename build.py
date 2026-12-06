@@ -35,8 +35,8 @@ PLANTILLA = """<!DOCTYPE html>
 <meta property="og:title" content="{titulo}">
 <meta property="og:description" content="{descripcion}">
 <meta property="og:image" content="img/compartir.png">
-<meta name="theme-color" content="#E4DAC6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#232527" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#E4DAC6">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="estilo.css">
@@ -46,7 +46,6 @@ PLANTILLA = """<!DOCTYPE html>
   <div class="envoltura">
     <a href="index.html" aria-label="Kota Drone, inicio">
       <img class="logo-claro" src="img/logo.svg" alt="Kota Drone" width="156" height="52">
-      <img class="logo-oscuro" src="img/logo-oscuro.svg" alt="Kota Drone" width="156" height="52">
     </a>
     <nav class="menu">{menu}</nav>
   </div>
