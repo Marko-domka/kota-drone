@@ -13,6 +13,11 @@
   --aviso-fondo: #FFF3CC;
   --aviso-texto: #5C4300;
   --peligro: #C62828;
+  /* Colores de acción de la app (2026-12-08): tierra = ¿Puedo volar?, verde azulado = Permisos, azul = Llévame allí. */
+  --tierra: #8A6E4B;
+  --permiso: #3E6A5D;
+  --permiso-fondo: #DCE7E2;
+  --ir: #2D6A9F;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -144,3 +149,22 @@ footer.pie p { margin: 0; max-width: 560px; }
   .fila { gap: 24px; }
   .fila .semaforo { grid-template-columns: 1fr; }
 }
+
+/* Colores de la app (2026-12-08) */
+.etiqueta { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; color: #F1EBDF; background: var(--principal); }
+.etiqueta.tierra { background: var(--tierra); }
+.etiqueta.permiso { background: var(--permiso); }
+.etiqueta.ir { background: var(--ir); }
+.portada .entradilla strong { color: var(--texto); }
+section.bloque.permisos { background: var(--permiso-fondo); border-top-color: var(--permiso); }
+section.bloque.permisos .tarjeta { border-color: #A9CFC4; }
+.pasos-mini { list-style: none; padding: 0; margin: 16px 0 0; }
+.pasos-mini li { position: relative; padding: 0 0 10px 30px; color: var(--texto); }
+.pasos-mini li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--permiso); color: #F1EBDF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 3px; }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 40px; }
+.trio figure { margin: 0; text-align: center; }
+.trio img { width: 100%; max-width: 280px; border-radius: 32px; border: 8px solid #1F2421; background: #1F2421; box-shadow: 0 16px 40px rgba(31, 36, 33, 0.2); }
+.trio figcaption { margin-top: 12px; }
+.trio figcaption strong { display: block; font-size: 18px; }
+.trio figcaption span { color: var(--suave); font-size: 15px; }
+@media (max-width: 820px) { .trio { grid-template-columns: 1fr; } }

@@ -12,7 +12,7 @@ import shutil
 CORREO = 'atlasairdrone@gmail.com'
 RESPONSABLE = 'Marko Domka'
 PAIS = 'España'
-ACTUALIZADO = '6 de diciembre de 2026'
+ACTUALIZADO = '8 de diciembre de 2026'
 APP_STORE = ''  # enlace de la ficha cuando exista
 GOOGLE_PLAY = ''  # enlace de la ficha cuando exista
 
