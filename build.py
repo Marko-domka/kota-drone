@@ -18,6 +18,14 @@ GOOGLE_PLAY = ''  # enlace de la ficha cuando exista
 # Cada página lleva en su cabecera «clave: …» para enlazar la misma página en los otros idiomas.
 IDIOMAS = ['es', 'en', 'pt', 'fr']
 NOMBRE_IDIOMA = {'es': 'Español', 'en': 'English', 'pt': 'Português', 'fr': 'Français'}
+# Banderas redondas del selector de idioma (SVG propio, se ve igual en todos los sistemas).
+BANDERA = {
+    'es': '<svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" fill="#AA151B"/><rect y="7.5" width="30" height="15" fill="#F1BF00"/></svg>',
+    'en': '<svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" fill="#012169"/><path d="M0 0L30 30M30 0L0 30" stroke="#FFF" stroke-width="6"/><path d="M0 0L30 30M30 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M15 0V30M0 15H30" stroke="#FFF" stroke-width="10"/><path d="M15 0V30M0 15H30" stroke="#C8102E" stroke-width="6"/></svg>',
+    'pt': '<svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" fill="#DA291C"/><rect width="12" height="30" fill="#046A38"/><circle cx="12" cy="15" r="5.5" fill="none" stroke="#FFE900" stroke-width="2"/><path d="M9.5 12.5h5v4a2.5 2.5 0 0 1-5 0z" fill="#FFF" stroke="#DA291C" stroke-width="0.8"/></svg>',
+    'fr': '<svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" fill="#FFF"/><rect width="10" height="30" fill="#002654"/><rect x="20" width="10" height="30" fill="#CE1126"/></svg>',
+}
+
 TEXTOS = {
     'es': {
         'PAIS': 'España', 'ACTUALIZADO': '8 de diciembre de 2026',
@@ -152,7 +160,7 @@ def generar() -> None:
         )
         idiomas = ''.join(
             f'<a href="{prefijo}{ruta[(l, clave)]}" hreflang="{l}" lang="{l}" data-idioma="{l}"'
-            + (' aria-current="true"' if l == lang else '') + f' title="{NOMBRE_IDIOMA[l]}">{l.upper()}</a>'
+            + (' aria-current="true"' if l == lang else '') + f' title="{NOMBRE_IDIOMA[l]}" aria-label="{NOMBRE_IDIOMA[l]}">{BANDERA[l]}</a>'
             for l in IDIOMAS if (l, clave) in ruta
         )
         alternativas = ''.join(
