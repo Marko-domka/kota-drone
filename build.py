@@ -11,10 +11,43 @@ import shutil
 
 CORREO = 'atlasairdrone@gmail.com'
 RESPONSABLE = 'Marko Domka'
-PAIS = 'España'
-ACTUALIZADO = '8 de diciembre de 2026'
 APP_STORE = ''  # enlace de la ficha cuando exista
 GOOGLE_PLAY = ''  # enlace de la ficha cuando exista
+
+# Idiomas: español en la raíz; inglés, portugués y francés en en/, pt/ y fr/.
+# Cada página lleva en su cabecera «clave: …» para enlazar la misma página en los otros idiomas.
+IDIOMAS = ['es', 'en', 'pt', 'fr']
+NOMBRE_IDIOMA = {'es': 'Español', 'en': 'English', 'pt': 'Português', 'fr': 'Français'}
+TEXTOS = {
+    'es': {
+        'PAIS': 'España', 'ACTUALIZADO': '8 de diciembre de 2026',
+        'menu': [('index', 'Inicio'), ('soporte', 'Ayuda'), ('privacidad', 'Privacidad'), ('terminos', 'Términos')],
+        'pie': 'Kota Drone es una app independiente. No es un producto de DJI, ENAIRE, AESA ni del IGN, ni está asociada a ellos. La información de zonas y meteorología es orientativa: la fuente oficial de cada país manda.',
+        'pie_enlaces': [('privacidad', 'Privacidad'), ('terminos', 'Términos'), ('borrar-cuenta', 'Borrar la cuenta')],
+        'pronto': 'pronto', 'inicio': 'Kota Drone, inicio', 'idioma': 'Idioma',
+    },
+    'en': {
+        'PAIS': 'Spain', 'ACTUALIZADO': '8 December 2026',
+        'menu': [('index', 'Home'), ('soporte', 'Help'), ('privacidad', 'Privacy'), ('terminos', 'Terms')],
+        'pie': 'Kota Drone is an independent app. It is not a product of, or affiliated with, DJI, ENAIRE, AESA or the IGN. Zone and weather information is for guidance only: the official source in each country always prevails.',
+        'pie_enlaces': [('privacidad', 'Privacy'), ('terminos', 'Terms'), ('borrar-cuenta', 'Delete your account')],
+        'pronto': 'coming soon', 'inicio': 'Kota Drone, home', 'idioma': 'Language',
+    },
+    'pt': {
+        'PAIS': 'Espanha', 'ACTUALIZADO': '8 de dezembro de 2026',
+        'menu': [('index', 'Início'), ('soporte', 'Ajuda'), ('privacidad', 'Privacidade'), ('terminos', 'Termos')],
+        'pie': 'A Kota Drone é uma app independente. Não é um produto da DJI, da ENAIRE, da AESA nem do IGN, nem está associada a eles. A informação sobre zonas e meteorologia é indicativa: prevalece sempre a fonte oficial de cada país.',
+        'pie_enlaces': [('privacidad', 'Privacidade'), ('terminos', 'Termos'), ('borrar-cuenta', 'Eliminar a conta')],
+        'pronto': 'em breve', 'inicio': 'Kota Drone, início', 'idioma': 'Idioma',
+    },
+    'fr': {
+        'PAIS': 'Espagne', 'ACTUALIZADO': '8 décembre 2026',
+        'menu': [('index', 'Accueil'), ('soporte', 'Aide'), ('privacidad', 'Confidentialité'), ('terminos', 'Conditions')],
+        'pie': 'Kota Drone est une application indépendante. Elle n’est ni un produit de DJI, d’ENAIRE, de l’AESA ou de l’IGN, ni associée à ces organismes. Les informations sur les zones et la météo sont indicatives : la source officielle de chaque pays fait foi.',
+        'pie_enlaces': [('privacidad', 'Confidentialité'), ('terminos', 'Conditions'), ('borrar-cuenta', 'Supprimer le compte')],
+        'pronto': 'bientôt', 'inicio': 'Kota Drone, accueil', 'idioma': 'Langue',
+    },
+}
 
 RAIZ = pathlib.Path(__file__).parent
 SALIDA = RAIZ / 'sitio'
@@ -40,6 +73,7 @@ PLANTILLA = """<!DOCTYPE html>
 <meta name="theme-color" content="#E4DAC6">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+{alternativas}{deteccion}
 <style>
 {estilo}
 </style>
@@ -47,10 +81,10 @@ PLANTILLA = """<!DOCTYPE html>
 <body>
 <header class="cabecera">
   <div class="envoltura">
-    <a href="index.html" aria-label="Kota Drone, inicio">
+    <a href="{inicio_href}" aria-label="{inicio}">
       <img class="logo-claro" src="img/logo.svg" alt="Kota Drone" width="156" height="52">
     </a>
-    <nav class="menu">{menu}</nav>
+    <nav class="menu">{menu}<span class="idiomas" aria-label="{idioma}">{idiomas}</span></nav>
   </div>
 </header>
 <main>
@@ -58,12 +92,9 @@ PLANTILLA = """<!DOCTYPE html>
 </main>
 <footer class="pie">
   <div class="envoltura">
-    <p>Kota Drone es una app independiente. No es un producto de DJI, ENAIRE, AESA ni del IGN, ni está asociada a ellos. La información de zonas y meteorología es orientativa: la fuente oficial de cada país manda.</p>
+    <p>{pie}</p>
     <nav>
-      <a href="privacidad.html">Privacidad</a>
-      <a href="terminos.html">Términos</a>
-      <a href="borrar-cuenta.html">Borrar la cuenta</a>
-      <a href="en/privacy.html" lang="en">English</a>
+      {pie_enlaces}
       <a href="mailto:{correo}">{correo}</a>
     </nav>
   </div>
@@ -73,10 +104,29 @@ PLANTILLA = """<!DOCTYPE html>
 """
 
 
-def menu(actual: str, prefijo: str) -> str:
-    return ''.join(
-        f'<a href="{prefijo}{href}"{" aria-current=\"page\"" if href == actual else ""}>{texto}</a>' for href, texto in MENU
-    )
+DETECCION = """<script>
+// Primera visita a la portada en español: si el navegador está en inglés, portugués o francés, se abre ese idioma.
+// Al elegir un idioma en el menú se recuerda y ya no se cambia solo.
+(function () {
+  try {
+    if (localStorage.getItem('idioma')) return;
+    var l = (navigator.languages && navigator.languages[0] || navigator.language || '').slice(0, 2).toLowerCase();
+    if (l === 'en' || l === 'pt' || l === 'fr') location.replace(l + '/');
+  } catch (e) {}
+})();
+</script>
+"""
+
+
+def leer_paginas() -> dict:
+    """{(idioma, clave): ruta relativa} y el texto de cada página."""
+    paginas = {}
+    for origen in sorted((RAIZ / 'paginas').rglob('*.html')):
+        rel = origen.relative_to(RAIZ / 'paginas')
+        texto = origen.read_text(encoding='utf-8')
+        meta = dict(re.findall(r'(\w+):\s*([^|>]+?)\s*(?:\||-->)', texto.split('\n', 1)[0]))
+        paginas[(meta.get('lang', 'es'), meta.get('clave', rel.stem))] = (rel, meta, texto.split('\n', 1)[1])
+    return paginas
 
 
 def generar() -> None:
@@ -86,49 +136,69 @@ def generar() -> None:
     shutil.copy(RAIZ / 'estilo.css', SALIDA / 'estilo.css')
     shutil.copytree(RAIZ / 'img', SALIDA / 'img')
     (SALIDA / '.nojekyll').write_text('')
-    for origen in sorted((RAIZ / 'paginas').rglob('*.html')):
-        rel = origen.relative_to(RAIZ / 'paginas')
-        texto = origen.read_text(encoding='utf-8')
-        # Cabecera de cada página: <!-- titulo: … | descripcion: … | lang: … -->
-        meta = dict(re.findall(r'(\w+):\s*([^|>]+?)\s*(?:\||-->)', texto.split('\n', 1)[0]))
-        cuerpo = texto.split('\n', 1)[1]
+    paginas = leer_paginas()
+    ruta = {k: v[0].as_posix() for k, v in paginas.items()}
+    for (lang, clave), (rel, meta, cuerpo) in paginas.items():
+        t = TEXTOS[lang]
         prefijo = '../' * (len(rel.parts) - 1)
-        for k, v in {
-            'CORREO': CORREO,
-            'RESPONSABLE': RESPONSABLE,
-            'PAIS': PAIS,
-            'ACTUALIZADO': ACTUALIZADO,
-        }.items():
+        enlace = lambda c, l=lang: prefijo + ruta.get((l, c), ruta[('es', c)])
+        for k, v in {'CORREO': CORREO, 'RESPONSABLE': RESPONSABLE, 'PAIS': t['PAIS'], 'ACTUALIZADO': t['ACTUALIZADO']}.items():
             cuerpo = cuerpo.replace('{{' + k + '}}', v)
-        cuerpo = cuerpo.replace('{{TIENDAS}}', tiendas())
+        cuerpo = cuerpo.replace('{{TIENDAS}}', tiendas(t['pronto']))
+        # Enlaces internos escritos como {{enlace:clave}} apuntan a la página de ese idioma.
+        cuerpo = re.sub(r'\{\{enlace:([\w-]+)\}\}', lambda m: enlace(m[1]), cuerpo)
+        menu = ''.join(
+            f'<a href="{enlace(c)}"{" aria-current=\"page\"" if c == clave else ""}>{x}</a>' for c, x in t['menu']
+        )
+        idiomas = ''.join(
+            f'<a href="{prefijo}{ruta[(l, clave)]}" hreflang="{l}" lang="{l}" data-idioma="{l}"'
+            + (' aria-current="true"' if l == lang else '') + f' title="{NOMBRE_IDIOMA[l]}">{l.upper()}</a>'
+            for l in IDIOMAS if (l, clave) in ruta
+        )
+        alternativas = ''.join(
+            f'<link rel="alternate" hreflang="{l}" href="{prefijo}{ruta[(l, clave)]}">\n' for l in IDIOMAS if (l, clave) in ruta
+        )
+        pie_enlaces = '\n      '.join(f'<a href="{enlace(c)}">{x}</a>' for c, x in t['pie_enlaces'])
         html = PLANTILLA.format(
-            lang=meta.get('lang', 'es'),
+            lang=lang,
             titulo=meta.get('titulo', 'Kota Drone'),
             descripcion=meta.get('descripcion', ''),
-            menu=menu(rel.as_posix(), prefijo),
+            menu=menu,
+            idiomas=idiomas,
+            idioma=t['idioma'],
+            inicio=t['inicio'],
+            inicio_href=enlace('index'),
+            pie=t['pie'],
+            pie_enlaces=pie_enlaces,
+            alternativas=alternativas,
+            deteccion=DETECCION if (lang, clave) == ('es', 'index') else '',
             cuerpo=cuerpo,
             correo=CORREO,
             # El estilo va dentro de cada página: así nunca se queda una copia vieja guardada aparte.
             estilo=(RAIZ / 'estilo.css').read_text(encoding='utf-8'),
         )
+        # Al tocar un idioma se recuerda la elección (y la portada ya no redirige sola).
+        html = html.replace('</body>', "<script>document.querySelectorAll('[data-idioma]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('idioma',a.dataset.idioma)}catch(e){}})})</script>\n</body>")
         # Cada imagen lleva su huella: si cambia, el navegador no enseña la copia vieja.
         def huella(m):
             f = RAIZ / m[1]
             return f'src="{m[1]}?v={hashlib.sha1(f.read_bytes()).hexdigest()[:8]}"' if f.exists() else m[0]
         html = re.sub(r'src="(img/[^"?]+)"', huella, html)
+        html = re.sub(r'href="(img/[^"?]+)"', lambda m: f'href="{prefijo}{m[1]}"', html) if prefijo else html
         if prefijo:
-            html = re.sub(r'(href|src)="(?!https?:|mailto:|#|\.\./)([^"]+)"', lambda m: f'{m[1]}="{prefijo}{m[2]}"', html)
+            html = re.sub(r'src="(img/[^"]+)"', lambda m: f'src="{prefijo}{m[1]}"', html)
+            html = re.sub(r'content="(img/[^"]+)"', lambda m: f'content="{prefijo}{m[1]}"', html)
         destino = SALIDA / rel
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(html, encoding='utf-8')
         print('ok', rel)
 
 
-def tiendas() -> str:
+def tiendas(pronto: str) -> str:
     def boton(url: str, texto: str, clase: str) -> str:
         if url:
             return f'<a class="boton {clase}" href="{url}">{texto}</a>'
-        return f'<span class="boton {clase}" aria-disabled="true">{texto} · pronto</span>'
+        return f'<span class="boton {clase}" aria-disabled="true">{texto} · {pronto}</span>'
 
     return (
         '<div class="botones">'

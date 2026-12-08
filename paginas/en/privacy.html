@@ -1,45 +1,78 @@
-<!-- titulo: Privacy policy · Kota Drone | descripcion: What data Kota Drone uses, why, who it is shared with and how to delete it. | lang: en -->
+<!-- titulo: Privacy policy · Kota Drone | descripcion: What data Kota Drone uses, why, who it is shared with and how to delete it. | lang: en | clave: privacidad -->
 <div class="envoltura estrecha">
 <article class="legal">
 <h1>Privacy policy</h1>
-<p class="fecha">Last updated: 6 December 2026 · <a href="../privacidad.html" lang="es">Versión en español</a> (the Spanish version prevails)</p>
+<p class="fecha">Last updated: {{ACTUALIZADO}} · This is a translation; if there is any discrepancy, the <a href="../privacidad.html" lang="es">Spanish version</a> prevails.</p>
 
 <div class="resumen">
 <h2>In short</h2>
 <ul>
-  <li>We only store what you enter in the app so it can work: your account, pilot details, equipment, routes and flights.</li>
-  <li>No ads, no selling of data, no analytics or tracking tools.</li>
-  <li>Your location is only used while you use the app, to centre the map and look up zones and weather. No location history is kept.</li>
-  <li>You can delete your account and all your data from inside the app at any time.</li>
+  <li>We only store what you put into the app so that it works: your account, your pilot details, your equipment, your trips, your flights and your permit requests.</li>
+  <li>No advertising, we don’t sell data and we don’t use analytics or tracking tools.</li>
+  <li>Your location is only used while you are using the app, to centre the map and check zones and weather. No history of where you have been is kept.</li>
+  <li>You can delete your account and all your data from within the app, at any time.</li>
 </ul>
 </div>
 
-<h2>1. Controller</h2>
-<p>The controller is {{RESPONSABLE}}, an independent developer based in Spain, who publishes the Kota Drone app. Contact: <a href="mailto:{{CORREO}}">{{CORREO}}</a>.</p>
+<h2>1. Who is responsible</h2>
+<p>The controller of your data is {{RESPONSABLE}}, an independent developer based in {{PAIS}}, who publishes the Kota Drone app (“Kota”, “the app”). For any privacy question, write to <a href="mailto:{{CORREO}}">{{CORREO}}</a>.</p>
 
-<h2>2. Data we process and why</h2>
+<h2>2. What data we process and why</h2>
+<table>
+  <thead><tr><th>Data</th><th>Purpose</th><th>Legal basis (GDPR)</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Account</strong>: email and password (stored encrypted), or the identifier provided by “Sign in with Apple” (which may be an anonymous Apple email address).</td><td>Creating your account, signing you in and syncing your data across phones. Sending you confirmation and password-change emails.</td><td>Performance of a contract (Art. 6(1)(b)).</td></tr>
+    <tr><td><strong>Pilot details</strong>: name, operator number, certificates and licences with their dates.</td><td>Showing them on the identification screen and reminding you before they expire.</td><td>Performance of a contract.</td></tr>
+    <tr><td><strong>Documents</strong> you choose to attach (insurance, certificates, authorisations…).</td><td>Keeping them at hand on your phone, also offline.</td><td>Performance of a contract.</td></tr>
+    <tr><td><strong>Equipment</strong>: drones and their status, batteries, kit and checklists.</td><td>Keeping track of your equipment and calculating each drone’s maximum wind.</td><td>Performance of a contract.</td></tr>
+    <tr><td><strong>Trips, routes, flights and operations</strong>: trip locations and route points, date, place, duration, notes and weather of the flight, and the summary of any DJI Fly records you import.</td><td>Planning flights and keeping your flight log.</td><td>Performance of a contract.</td></tr>
+    <tr><td><strong>Permit requests</strong>: flight area, date, times, altitude, drone, any purpose you enter, what Kota found when checking the area, the status of each procedure and any replies or authorisations you attach (PDF or photo).</td><td>Preparing the text for each procedure, reminding you of deadlines and keeping your authorisations available, also offline.</td><td>Performance of a contract.</td></tr>
+    <tr><td><strong>Photos</strong> you pick from your gallery: the app reads the date, position and altitude of the photo on your phone and uploads only a thumbnail.</td><td>Linking photos to each flight and placing them on the map.</td><td>Performance of a contract.</td></tr>
+    <tr><td><strong>Location</strong> of your phone, only while you use the app and if you allow it.</td><td>Centring the map on you and checking zones and weather where you are. It is not stored on our servers unless you save it yourself in a route or flight.</td><td>Your consent (system permission), which you can withdraw in your phone settings.</td></tr>
+    <tr><td><strong>Minimal technical data</strong>: IP address and server error logs.</td><td>Keeping the service running and secure.</td><td>Legitimate interest (Art. 6(1)(f)).</td></tr>
+  </tbody>
+</table>
+<p>Expiry reminders are local notifications scheduled by your own phone: we don’t use a push notification server.</p>
+
+<h2>3. Who it is shared with</h2>
+<p>We do not sell or hand over your data. To work, the app uses these providers:</p>
+<h3>Providers processing data on our behalf</h3>
 <ul>
-  <li><strong>Account</strong>: email and password (stored hashed) or the identifier provided by Sign in with Apple. To create your account, sign you in and sync your data. Legal basis: performance of contract (GDPR art. 6.1.b).</li>
-  <li><strong>Pilot details</strong>: name, operator number, certificates and their dates; and <strong>documents</strong> you choose to attach. To show them on the ID screen and remind you before they expire. Contract.</li>
-  <li><strong>Equipment, trips, routes, flights and operations</strong>, including the summary of DJI Fly logs you import. Contract.</li>
-  <li><strong>Permit requests</strong>: flight area, date, times, height, drone, purpose, what Kota found when checking the area, the status of each procedure and any replies or authorisations you attach (PDF or photo). To prepare the texts, remind you of deadlines and keep your authorisations available offline. Contract. Kota does not send requests itself: “Send email” opens your own mail app and you send it.</li>
-  <li><strong>Photos</strong> you pick: the date, position and height are read on the device and only a thumbnail is uploaded. Contract.</li>
-  <li><strong>Location</strong>, only while the app is in use and with your permission. Not stored on our servers unless you save it in a route or flight. Consent, which you can withdraw in your phone settings.</li>
-  <li><strong>Minimal technical data</strong> (IP address, server error logs) to keep the service running and secure. Legitimate interest (art. 6.1.f).</li>
+  <li><strong>Supabase</strong> (database, accounts, files and server functions). It stores your account data with access restricted to your user. If any server is outside the European Economic Area, the transfer is covered by the European Commission’s Standard Contractual Clauses.</li>
+  <li><strong>Apple</strong>, if you use “Sign in with Apple”.</li>
 </ul>
-<p>Expiry reminders are local notifications scheduled on your phone; no push server is used.</p>
+<h3>Public and map services that receive coordinates</h3>
+<p>To draw the map and answer “Can I fly?”, the app asks these services for information about the place you are looking at. They receive the coordinates or the map area and, like any website, your IP address. They do not receive your name, email or any other data.</p>
+<ul>
+  <li>Base map: Apple Maps on iPhone and Google Maps on Android.</li>
+  <li>Drone zones and NOTAMs: ENAIRE (Spain) and the official services of each supported country (for example ANAC in Portugal or IGN/DGAC in France).</li>
+  <li>Maps and layers: Spain’s National Geographic Institute (IGN) and other public bodies (Cadastre, Ministry for the Ecological Transition), OpenStreetMap and Waymarked Trails.</li>
+  <li>Weather: Open-Meteo, through our server.</li>
+  <li>Place search: OpenStreetMap’s Nominatim receives the text you search for.</li>
+</ul>
+<p><strong>Kota does not send your permit requests.</strong> When you tap “Send email”, your own email app opens with the text and the attachments you choose, and you are the one who sends it to the authority. “Search contact” opens a search in your browser with the authority’s name.</p>
+<p>If you use “Take me there”, open a trip in Google Maps or open a route in DJI Fly, the destination is passed to the app you choose (Google Maps, Apple Maps, Waze or DJI Fly), which handles it under its own policy.</p>
+<p>We would only disclose data to an authority if required by law.</p>
 
-<h2>3. Who receives data</h2>
-<p>We do not sell or share your data. Processors: <strong>Supabase</strong> (database, accounts, files and server functions; transfers outside the EEA, if any, under the EU Standard Contractual Clauses) and <strong>Apple</strong> if you use Sign in with Apple.</p>
-<p>To draw the map and answer “Can I fly here?”, the app requests information about the area you are viewing from: Apple Maps (iPhone) or Google Maps (Android); ENAIRE and the official drone services of each supported country; the Spanish National Geographic Institute and other public bodies; OpenStreetMap, Waymarked Trails and Nominatim (place search); and Open-Meteo (via our server). They receive coordinates and, like any website, your IP address, but not your name, email or other data.</p>
+<h2>4. How long we keep it</h2>
+<p>For as long as you have an account. If you delete it, your account, your data and your files are deleted immediately. The provider’s technical backups are overwritten within 30 days at most. Data stored on your phone is deleted when you uninstall the app.</p>
 
-<h2>4. Retention and deletion</h2>
-<p>We keep your data while you have an account. Deleting it (Equipment → Settings → Delete account) removes your account, data and files immediately; provider backups are overwritten within 30 days. Without the app, email us from your account address. See <a href="../borrar-cuenta.html">Delete your account</a>.</p>
+<h2>5. How to delete your account</h2>
+<p>In the app: <strong>Equipment → Settings (corner icon) → Delete account</strong>. If you no longer have the app, write to us from your account email at <a href="mailto:{{CORREO}}">{{CORREO}}</a>. More details in <a href="{{enlace:borrar-cuenta}}">Delete your account</a>.</p>
 
-<h2>5. Your rights</h2>
-<p>You can request access, rectification, erasure, objection, restriction and portability, and withdraw consent, by emailing <a href="mailto:{{CORREO}}">{{CORREO}}</a>. You may also complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es">aepd.es</a>).</p>
+<h2>6. Your rights</h2>
+<p>You can request access, rectification, erasure, objection, restriction and portability of your data, and withdraw your consent, by writing to <a href="mailto:{{CORREO}}">{{CORREO}}</a>. You can do almost all of it yourself in the app. If you believe we have not handled your request properly, you can lodge a complaint with the Spanish Data Protection Agency (<a href="https://www.aepd.es">aepd.es</a>) or with the data protection authority of your country.</p>
 
-<h2>6. Security, children and changes</h2>
-<p>All traffic is encrypted (HTTPS); each user can only read and change their own data, and files are kept in private storage. The app is not directed at children under 14. If this policy changes we will update the date above and, for important changes, notify you in the app. Future in-app purchases will be handled by Apple or Google; we never see your payment details.</p>
+<h2>7. Security</h2>
+<p>All communications are encrypted (HTTPS). In the database each user can only read and change their own data, and files are kept in private storage.</p>
+
+<h2>8. Children</h2>
+<p>Kota Drone is not intended for children under 14. If you are under that age, please do not create an account.</p>
+
+<h2>9. Purchases</h2>
+<p>When the app offers a premium subscription, payment will be handled by Apple or Google; we never see your payment details. If we use an additional provider for this, we will add it here first.</p>
+
+<h2>10. Changes</h2>
+<p>If we change this policy, we will update the date at the top and, if the change is significant, let you know in the app.</p>
 </article>
 </div>
