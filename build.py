@@ -28,28 +28,28 @@ BANDERA = {
 
 TEXTOS = {
     'es': {
-        'PAIS': 'España', 'ACTUALIZADO': '8 de diciembre de 2026',
+        'PAIS': 'España', 'ACTUALIZADO': '10 de diciembre de 2026',
         'menu': [('index', 'Inicio'), ('soporte', 'Ayuda'), ('privacidad', 'Privacidad'), ('terminos', 'Términos')],
         'pie': 'Kota Drone es una app independiente. No es un producto de DJI, ENAIRE, AESA ni del IGN, ni está asociada a ellos. La información de zonas y meteorología es orientativa: la fuente oficial de cada país manda.',
         'pie_enlaces': [('privacidad', 'Privacidad'), ('terminos', 'Términos'), ('borrar-cuenta', 'Borrar la cuenta')],
         'pronto': 'pronto', 'inicio': 'Kota Drone, inicio', 'idioma': 'Idioma',
     },
     'en': {
-        'PAIS': 'Spain', 'ACTUALIZADO': '8 December 2026',
+        'PAIS': 'Spain', 'ACTUALIZADO': '10 December 2026',
         'menu': [('index', 'Home'), ('soporte', 'Help'), ('privacidad', 'Privacy'), ('terminos', 'Terms')],
         'pie': 'Kota Drone is an independent app. It is not a product of, or affiliated with, DJI, ENAIRE, AESA or the IGN. Zone and weather information is for guidance only: the official source in each country always prevails.',
         'pie_enlaces': [('privacidad', 'Privacy'), ('terminos', 'Terms'), ('borrar-cuenta', 'Delete your account')],
         'pronto': 'coming soon', 'inicio': 'Kota Drone, home', 'idioma': 'Language',
     },
     'pt': {
-        'PAIS': 'Espanha', 'ACTUALIZADO': '8 de dezembro de 2026',
+        'PAIS': 'Espanha', 'ACTUALIZADO': '10 de dezembro de 2026',
         'menu': [('index', 'Início'), ('soporte', 'Ajuda'), ('privacidad', 'Privacidade'), ('terminos', 'Termos')],
         'pie': 'A Kota Drone é uma app independente. Não é um produto da DJI, da ENAIRE, da AESA nem do IGN, nem está associada a eles. A informação sobre zonas e meteorologia é indicativa: prevalece sempre a fonte oficial de cada país.',
         'pie_enlaces': [('privacidad', 'Privacidade'), ('terminos', 'Termos'), ('borrar-cuenta', 'Eliminar a conta')],
         'pronto': 'em breve', 'inicio': 'Kota Drone, início', 'idioma': 'Idioma',
     },
     'fr': {
-        'PAIS': 'Espagne', 'ACTUALIZADO': '8 décembre 2026',
+        'PAIS': 'Espagne', 'ACTUALIZADO': '10 décembre 2026',
         'menu': [('index', 'Accueil'), ('soporte', 'Aide'), ('privacidad', 'Confidentialité'), ('terminos', 'Conditions')],
         'pie': 'Kota Drone est une application indépendante. Elle n’est ni un produit de DJI, d’ENAIRE, de l’AESA ou de l’IGN, ni associée à ces organismes. Les informations sur les zones et la météo sont indicatives : la source officielle de chaque pays fait foi.',
         'pie_enlaces': [('privacidad', 'Confidentialité'), ('terminos', 'Conditions'), ('borrar-cuenta', 'Supprimer le compte')],
