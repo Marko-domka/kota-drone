@@ -201,3 +201,24 @@ section.bloque.vuelos .trio img.papel { border: 0; background: none; }
 .planes .cuota strong { font-size: 40px; display: block; line-height: 1.1; }
 .planes .cuota span { color: var(--suave); font-size: 15px; }
 @media (max-width: 820px) { .planes { grid-template-columns: 1fr; } }
+
+/* «Avísame»: correo para saber cuándo sale la app */
+.avisame { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 18px; padding: 20px 22px; margin-top: 20px; }
+.avisame h2 { font-size: 20px; line-height: 1.25; margin: 0 0 4px; }
+.avisame p { margin: 0; color: var(--suave); font-size: 16px; }
+.avisame p.nota { font-size: 14px; margin-top: 10px; }
+.avisame-fila { display: flex; gap: 10px; margin-top: 14px; }
+.avisame input[type="email"] {
+  flex: 1; min-width: 0; height: 52px; padding: 0 16px; border-radius: 14px;
+  border: 1px solid var(--suave); background: #FFF; color: var(--texto); font: inherit;
+}
+.avisame input[type="email"]:focus-visible, .avisame .boton:focus-visible { outline: 3px solid var(--ir); outline-offset: 2px; }
+.avisame .boton { min-width: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.avisame .boton:disabled { opacity: 0.6; cursor: default; }
+.avisame-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.avisame p.avisame-estado { font-weight: 600; margin-top: 10px; }
+.avisame p.avisame-estado:empty { display: none; }
+.avisame p.avisame-estado.ok { color: var(--ok); }
+.avisame p.avisame-estado.mal { color: var(--peligro); }
+.avisame.hecho .avisame-fila { display: none; }
+@media (max-width: 820px) { .avisame-fila { flex-direction: column; } .avisame input[type="email"] { flex: none; width: 100%; } }
