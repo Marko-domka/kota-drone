@@ -18,8 +18,8 @@ GOOGLE_PLAY = ''  # enlace de la ficha cuando exista
 # «Avísame»: los correos se guardan en la tabla waitlist del Supabase de la app (repositorio kota-dron).
 # La clave es la pública (anon / publishable), hecha para verse en una web: solo permite apuntarse.
 # Mientras falte alguno de los dos datos, el formulario no aparece.
-AVISAME_URL = ''  # https://xxxxxxxx.supabase.co
-AVISAME_CLAVE = ''
+AVISAME_URL = 'https://gjpylwrjaxrmjcbrsead.supabase.co'  # https://xxxxxxxx.supabase.co
+AVISAME_CLAVE = 'sb_publishable_2OZI1tGOygNPzxLiZY4Z2A_3DFXarga'
 AVISAME_VERSION = '2026-12-28'  # fecha de la política de privacidad que se acepta al apuntarse
 
 # Idiomas: español en la raíz; inglés, portugués y francés en en/, pt/ y fr/.
