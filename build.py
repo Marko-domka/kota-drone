@@ -10,6 +10,8 @@ import pathlib
 import re
 import shutil
 
+# Dirección pública de la web (sin barra final). Con ella salen la imagen de compartir, la dirección canónica y el mapa del sitio.
+DOMINIO = 'https://hakaze.app'
 CORREO = 'atlasairdrone@gmail.com'
 RESPONSABLE = 'Marko Domka'
 APP_STORE = ''  # enlace de la ficha cuando exista
@@ -131,7 +133,11 @@ PLANTILLA = """<!DOCTYPE html>
 <meta name="description" content="{descripcion}">
 <meta property="og:title" content="{titulo}">
 <meta property="og:description" content="{descripcion}">
-<meta property="og:image" content="img/compartir.png">
+<meta property="og:image" content="{dominio}/img/compartir.png">
+<meta property="og:url" content="{url}">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{url}">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#E4DAC6">
 <link rel="icon" href="img/favicon.png">
@@ -220,11 +226,13 @@ def generar() -> None:
             for l in IDIOMAS if (l, clave) in ruta
         )
         alternativas = ''.join(
-            f'<link rel="alternate" hreflang="{l}" href="{prefijo}{ruta[(l, clave)]}">\n' for l in IDIOMAS if (l, clave) in ruta
-        )
+            f'<link rel="alternate" hreflang="{l}" href="{absoluta(ruta[(l, clave)])}">\n' for l in IDIOMAS if (l, clave) in ruta
+        ) + (f'<link rel="alternate" hreflang="x-default" href="{absoluta(ruta[("es", clave)])}">\n' if ('es', clave) in ruta else '')
         pie_enlaces = '\n      '.join(f'<a href="{enlace(c)}">{x}</a>' for c, x in t['pie_enlaces'])
         html = PLANTILLA.format(
             lang=lang,
+            dominio=DOMINIO,
+            url=absoluta(rel.as_posix()),
             titulo=meta.get('titulo', 'Hakaze'),
             descripcion=meta.get('descripcion', ''),
             menu=menu,
@@ -256,6 +264,17 @@ def generar() -> None:
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(html, encoding='utf-8')
         print('ok', rel)
+    # Mapa del sitio, robots y dominio propio.
+    urls = ''.join(f'  <url><loc>{absoluta(r)}</loc></url>\n' for r in sorted(ruta.values()))
+    (SALIDA / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n', encoding='utf-8')
+    (SALIDA / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {DOMINIO}/sitemap.xml\n', encoding='utf-8')
+    (SALIDA / 'CNAME').write_text(DOMINIO.split('//', 1)[1] + '\n')
+
+
+def absoluta(rel: str) -> str:
+    """Dirección completa de una página: index.html se escribe como la carpeta."""
+    rel = rel[:-len('index.html')] if rel.endswith('index.html') else rel
+    return f'{DOMINIO}/{rel}'
 
 
 def avisame(lang: str, privacidad: str) -> str:
