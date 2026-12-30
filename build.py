@@ -145,7 +145,7 @@ PLANTILLA = """<!DOCTYPE html>
 <header class="cabecera">
   <div class="envoltura">
     <a href="{inicio_href}" aria-label="{inicio}">
-      <img class="logo-claro" src="img/logo.svg" alt="Volokay" width="156" height="52">
+      <img class="logo-claro" src="img/logo.svg" alt="Volokay" width="167" height="52">
     </a>
     <nav class="menu">{menu}<span class="idiomas" aria-label="{idioma}">{idiomas}</span></nav>
   </div>
