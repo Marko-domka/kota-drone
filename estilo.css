@@ -101,6 +101,10 @@ article.legal .fecha { color: var(--suave); font-size: 15px; margin-bottom: 28px
 article.legal table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 12px 0; background: var(--tarjeta); border-radius: 12px; overflow: hidden; }
 article.legal th, article.legal td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--borde); }
 article.legal th { background: var(--arena); }
+@media (max-width: 520px) {
+  article.legal table { table-layout: fixed; font-size: 14px; }
+  article.legal th, article.legal td { padding: 8px 8px; overflow-wrap: anywhere; hyphens: auto; }
+}
 article.legal .resumen { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 18px; padding: 8px 22px; }
 .pasos { counter-reset: paso; list-style: none; padding: 0; }
 .pasos li { counter-increment: paso; position: relative; padding: 0 0 16px 48px; }
