@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera la web de Volokay en ./sitio a partir de ./paginas.
+"""Genera la web de Hakaze en ./sitio a partir de ./paginas.
 
 Los datos que cambian (correo, responsable, fecha) están arriba: se cambian aquí y se vuelve a generar.
 Uso: python3 build.py
@@ -38,36 +38,36 @@ TEXTOS = {
     'es': {
         'PAIS': 'España', 'ACTUALIZADO': '28 de diciembre de 2026', 'PRIVACIDAD_ACTUALIZADA': '28 de diciembre de 2026',
         'menu': [('index', 'Inicio'), ('soporte', 'Ayuda'), ('privacidad', 'Privacidad'), ('terminos', 'Términos')],
-        'pie': 'Volokay es una app independiente. No es un producto de DJI, ENAIRE, AESA ni del IGN, ni está asociada a ellos. La información de zonas y meteorología es orientativa: la fuente oficial de cada país manda.',
+        'pie': 'Hakaze es una app independiente. No es un producto de DJI, ENAIRE, AESA ni del IGN, ni está asociada a ellos. La información de zonas y meteorología es orientativa: la fuente oficial de cada país manda.',
         'pie_enlaces': [('privacidad', 'Privacidad'), ('terminos', 'Términos'), ('borrar-cuenta', 'Borrar la cuenta')],
-        'pronto': 'pronto', 'inicio': 'Volokay, inicio', 'idioma': 'Idioma',
+        'pronto': 'pronto', 'inicio': 'Hakaze, inicio', 'idioma': 'Idioma',
     },
     'en': {
         'PAIS': 'Spain', 'ACTUALIZADO': '28 December 2026', 'PRIVACIDAD_ACTUALIZADA': '28 December 2026',
         'menu': [('index', 'Home'), ('soporte', 'Help'), ('privacidad', 'Privacy'), ('terminos', 'Terms')],
-        'pie': 'Volokay is an independent app. It is not a product of, or affiliated with, DJI, ENAIRE, AESA or the IGN. Zone and weather information is for guidance only: the official source in each country always prevails.',
+        'pie': 'Hakaze is an independent app. It is not a product of, or affiliated with, DJI, ENAIRE, AESA or the IGN. Zone and weather information is for guidance only: the official source in each country always prevails.',
         'pie_enlaces': [('privacidad', 'Privacy'), ('terminos', 'Terms'), ('borrar-cuenta', 'Delete your account')],
-        'pronto': 'coming soon', 'inicio': 'Volokay, home', 'idioma': 'Language',
+        'pronto': 'coming soon', 'inicio': 'Hakaze, home', 'idioma': 'Language',
     },
     'pt': {
         'PAIS': 'Espanha', 'ACTUALIZADO': '28 de dezembro de 2026', 'PRIVACIDAD_ACTUALIZADA': '28 de dezembro de 2026',
         'menu': [('index', 'Início'), ('soporte', 'Ajuda'), ('privacidad', 'Privacidade'), ('terminos', 'Termos')],
-        'pie': 'A Volokay é uma app independente. Não é um produto da DJI, da ENAIRE, da AESA nem do IGN, nem está associada a eles. A informação sobre zonas e meteorologia é indicativa: prevalece sempre a fonte oficial de cada país.',
+        'pie': 'A Hakaze é uma app independente. Não é um produto da DJI, da ENAIRE, da AESA nem do IGN, nem está associada a eles. A informação sobre zonas e meteorologia é indicativa: prevalece sempre a fonte oficial de cada país.',
         'pie_enlaces': [('privacidad', 'Privacidade'), ('terminos', 'Termos'), ('borrar-cuenta', 'Eliminar a conta')],
-        'pronto': 'em breve', 'inicio': 'Volokay, início', 'idioma': 'Idioma',
+        'pronto': 'em breve', 'inicio': 'Hakaze, início', 'idioma': 'Idioma',
     },
     'fr': {
         'PAIS': 'Espagne', 'ACTUALIZADO': '28 décembre 2026', 'PRIVACIDAD_ACTUALIZADA': '28 décembre 2026',
         'menu': [('index', 'Accueil'), ('soporte', 'Aide'), ('privacidad', 'Confidentialité'), ('terminos', 'Conditions')],
-        'pie': 'Volokay est une application indépendante. Elle n’est ni un produit de DJI, d’ENAIRE, de l’AESA ou de l’IGN, ni associée à ces organismes. Les informations sur les zones et la météo sont indicatives : la source officielle de chaque pays fait foi.',
+        'pie': 'Hakaze est une application indépendante. Elle n’est ni un produit de DJI, d’ENAIRE, de l’AESA ou de l’IGN, ni associée à ces organismes. Les informations sur les zones et la météo sont indicatives : la source officielle de chaque pays fait foi.',
         'pie_enlaces': [('privacidad', 'Confidentialité'), ('terminos', 'Conditions'), ('borrar-cuenta', 'Supprimer le compte')],
-        'pronto': 'bientôt', 'inicio': 'Volokay, accueil', 'idioma': 'Langue',
+        'pronto': 'bientôt', 'inicio': 'Hakaze, accueil', 'idioma': 'Langue',
     },
 }
 
 AVISAME_TEXTOS = {
     'es': {
-        'titulo': 'Volokay llega pronto a iPhone y Android',
+        'titulo': 'Hakaze llega pronto a iPhone y Android',
         'texto': 'Deja tu correo y te avisamos el día que puedas descargarla. Un solo correo.',
         'campo': 'Tu correo',
         'boton': 'Avisadme',
@@ -78,7 +78,7 @@ AVISAME_TEXTOS = {
         'enviando': 'Guardando…',
     },
     'en': {
-        'titulo': 'Volokay is coming soon to iPhone and Android',
+        'titulo': 'Hakaze is coming soon to iPhone and Android',
         'texto': 'Leave your email and we’ll let you know the day you can download it. One email only.',
         'campo': 'Your email',
         'boton': 'Notify me',
@@ -89,7 +89,7 @@ AVISAME_TEXTOS = {
         'enviando': 'Saving…',
     },
     'pt': {
-        'titulo': 'A Volokay chega em breve ao iPhone e ao Android',
+        'titulo': 'A Hakaze chega em breve ao iPhone e ao Android',
         'texto': 'Deixe o seu email e avisamos no dia em que a puder descarregar. Um único email.',
         'campo': 'O seu email',
         'boton': 'Avisem-me',
@@ -100,7 +100,7 @@ AVISAME_TEXTOS = {
         'enviando': 'A guardar…',
     },
     'fr': {
-        'titulo': 'Volokay arrive bientôt sur iPhone et Android',
+        'titulo': 'Hakaze arrive bientôt sur iPhone et Android',
         'texto': 'Laissez votre e-mail et nous vous préviendrons le jour où vous pourrez la télécharger. Un seul e-mail.',
         'campo': 'Votre e-mail',
         'boton': 'Prévenez-moi',
@@ -145,7 +145,7 @@ PLANTILLA = """<!DOCTYPE html>
 <header class="cabecera">
   <div class="envoltura">
     <a href="{inicio_href}" aria-label="{inicio}">
-      <img class="logo-claro" src="img/logo.svg" alt="Volokay" width="167" height="52">
+      <img class="logo-claro" src="img/logo.svg" alt="Hakaze" width="156" height="52">
     </a>
     <nav class="menu">{menu}<span class="idiomas" aria-label="{idioma}">{idiomas}</span></nav>
   </div>
@@ -225,7 +225,7 @@ def generar() -> None:
         pie_enlaces = '\n      '.join(f'<a href="{enlace(c)}">{x}</a>' for c, x in t['pie_enlaces'])
         html = PLANTILLA.format(
             lang=lang,
-            titulo=meta.get('titulo', 'Volokay'),
+            titulo=meta.get('titulo', 'Hakaze'),
             descripcion=meta.get('descripcion', ''),
             menu=menu,
             idiomas=idiomas,
