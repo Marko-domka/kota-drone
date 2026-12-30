@@ -1,6 +1,6 @@
-# Web de Volokay
+# Web de Hakaze
 
-Portada, política de privacidad, términos, ayuda y borrado de cuenta de la app Volokay.
+Portada, política de privacidad, términos, ayuda y borrado de cuenta de la app Hakaze.
 
 - `paginas/`: el texto de cada página. `estilo.css` e `img/`: diseño e imágenes.
 - `build.py`: genera la web en `sitio/` (correo, responsable y enlaces de las tiendas están arriba del archivo).
