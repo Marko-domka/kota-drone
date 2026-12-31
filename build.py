@@ -41,7 +41,7 @@ TEXTOS = {
         'PAIS': 'España', 'ACTUALIZADO': '28 de diciembre de 2026', 'PRIVACIDAD_ACTUALIZADA': '28 de diciembre de 2026',
         'menu': [('index', 'Inicio'), ('soporte', 'Ayuda'), ('privacidad', 'Privacidad'), ('terminos', 'Términos')],
         'pie': 'Hakaze es una app independiente. No es un producto de DJI, ENAIRE, AESA ni del IGN, ni está asociada a ellos. La información de zonas y meteorología es orientativa: la fuente oficial de cada país manda.',
-        'pie_enlaces': [('privacidad', 'Privacidad'), ('terminos', 'Términos'), ('borrar-cuenta', 'Borrar la cuenta')],
+        'pie_enlaces': [('privacidad', 'Privacidad'), ('terminos', 'Términos'), ('borrar-cuenta', 'Borrar la cuenta'), ('articulo-viento', 'El viento en altura')],
         'pronto': 'pronto', 'inicio': 'Hakaze, inicio', 'idioma': 'Idioma',
     },
     'en': {
