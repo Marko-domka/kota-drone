@@ -142,13 +142,12 @@ PLANTILLA = """<!DOCTYPE html>
 <meta name="theme-color" content="#E4DAC6">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-{alternativas}{deteccion}
-<style>
+{alternativas}<style>
 {estilo}
 </style>
 </head>
 <body>
-<header class="cabecera">
+{aviso_idioma}<header class="cabecera">
   <div class="envoltura">
     <a href="{inicio_href}" aria-label="{inicio}">
       <img class="logo-claro" src="img/logo.svg" alt="Hakaze" width="160" height="52">
@@ -173,14 +172,27 @@ PLANTILLA = """<!DOCTYPE html>
 """
 
 
-DETECCION = """<script>
-// Primera visita a la portada en español: si el navegador está en inglés, portugués o francés, se abre ese idioma.
-// Al elegir un idioma en el menú se recuerda y ya no se cambia solo.
+# Portada en español: si el navegador está en inglés, portugués o francés, sale una línea con el enlace a ese idioma.
+# No se cambia sola de idioma: Google lo desaconseja, porque puede dejar de ver la portada en español.
+# Si ya se ha elegido un idioma en el menú, manda ese: con español no sale la línea.
+AVISO_IDIOMA = {
+    'en': ('This page is also available in', 'English'),
+    'pt': ('Esta página também está disponível em', 'português'),
+    'fr': ('Cette page est aussi disponible en', 'français'),
+}
+
+
+def aviso_idioma() -> str:
+    lineas = ''.join(
+        f'<p class="aviso-idioma" lang="{l}" data-aviso="{l}" hidden>{texto} <a href="{l}/" hreflang="{l}" data-idioma="{l}">{nombre}</a></p>\n'
+        for l, (texto, nombre) in AVISO_IDIOMA.items()
+    )
+    return lineas + """<script>
 (function () {
   try {
-    if (localStorage.getItem('idioma')) return;
-    var l = (navigator.languages && navigator.languages[0] || navigator.language || '').slice(0, 2).toLowerCase();
-    if (l === 'en' || l === 'pt' || l === 'fr') location.replace(l + '/');
+    var l = localStorage.getItem('idioma') || (navigator.languages && navigator.languages[0] || navigator.language || '').slice(0, 2).toLowerCase();
+    var linea = document.querySelector('[data-aviso="' + l + '"]');
+    if (linea) linea.hidden = false;
   } catch (e) {}
 })();
 </script>
@@ -243,13 +255,13 @@ def generar() -> None:
             pie=t['pie'],
             pie_enlaces=pie_enlaces,
             alternativas=alternativas,
-            deteccion=DETECCION if (lang, clave) == ('es', 'index') else '',
+            aviso_idioma=aviso_idioma() if (lang, clave) == ('es', 'index') else '',
             cuerpo=cuerpo,
             correo=CORREO,
             # El estilo va dentro de cada página: así nunca se queda una copia vieja guardada aparte.
             estilo=(RAIZ / 'estilo.css').read_text(encoding='utf-8'),
         )
-        # Al tocar un idioma se recuerda la elección (y la portada ya no redirige sola).
+        # Al tocar un idioma se recuerda la elección (la línea de la portada la respeta).
         html = html.replace('</body>', "<script>document.querySelectorAll('[data-idioma]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('idioma',a.dataset.idioma)}catch(e){}})})</script>\n</body>")
         # Cada imagen lleva su huella: si cambia, el navegador no enseña la copia vieja.
         def huella(m):

@@ -33,6 +33,8 @@ a { color: inherit; text-underline-offset: 3px; }
 .envoltura { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 .estrecha { max-width: 760px; }
 
+.aviso-idioma { margin: 0; padding: 12px 20px; background: var(--tarjeta); border-bottom: 1px solid var(--borde); font-size: 16px; text-align: center; }
+.aviso-idioma a { display: inline-block; padding: 10px 4px; margin: -10px 0; font-weight: 700; color: var(--texto); }
 header.cabecera { padding: 20px 0; }
 header.cabecera .envoltura { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 header.cabecera img { height: 52px; width: auto; display: block; }
